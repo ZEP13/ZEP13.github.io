@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>QR codes à imprimer</title>
+<script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+<style>
+body{margin:0;padding:24px;background:#fff;color:#000;font:700 26px Georgia,serif;text-align:center}
+main{display:flex;flex-wrap:wrap;justify-content:center;gap:24px}
+section{padding:20px;border:2px dashed #999;break-inside:avoid}
+section div{width:220px;height:220px;margin:12px auto 0}
+#warn{color:#b00020;font-size:18px}
+</style>
+</head>
+<body>
+<p id="warn"></p>
+<main></main>
+<script>
+// les adresses suivent celle du site : ouvrir cette page depuis github.io, puis imprimer
+if(!location.protocol.startsWith('https'))document.getElementById('warn').textContent='Ouvrez cette page depuis votre adresse github.io : ces codes ne marcheront pas ailleurs.';
+[['Nathalie','n.html'],['Philippe','p.html'],['Ulysse','u.html'],['Lily','l.html'],['Celia','c.html']].forEach(([name,file])=>{
+  const s=document.createElement('section'),q=document.createElement('div');
+  s.append(name,q);
+  document.querySelector('main').append(s);
+  new QRCode(q,{text:new URL(file,location.href.split(/[?#]/)[0]).href,width:220,height:220});
+});
+</script>
+</body>
+</html>
